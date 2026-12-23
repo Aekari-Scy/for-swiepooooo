@@ -1,0 +1,1 @@
+$('msg').textContent = 'h' + 'i'.repeat(800) + 'u'.repeat(350);

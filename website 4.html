@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HAPPY NEW YEAR SWEIPOOOOO</title>
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root{--night:#07103a;--plum:#2a1259;--gold:#ffd66b;--red:#d9243f;--pine:#0f7a53;--snow:#f4f8ff}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{height:100vh;height:100dvh;overflow:hidden;background:linear-gradient(var(--night),var(--plum) 70%,#57307a);font-family:'Mountains of Christmas',Georgia,serif;color:var(--snow)}
+  canvas{position:fixed;inset:0;width:100%;height:100%}
+  .aurora{position:fixed;inset:-20% -30% 45%;background:linear-gradient(100deg,transparent 20%,#2dffb255,#7a5cff55,#2dd6ff44,transparent 80%);filter:blur(50px);animation:aurora 9s ease-in-out infinite alternate}
+  @keyframes aurora{to{transform:translateX(18%) skewX(-18deg) scaleY(1.3)}}
+  h1{position:relative;text-align:center;font-size:clamp(2rem,7vw,4.5rem);padding:3vh 12px 0;color:var(--gold);animation:glow 2s ease-in-out infinite alternate}
+  h1 span{display:inline-block;animation:wave 1.6s ease-in-out infinite}
+  h1 .word{animation:none;white-space:nowrap}
+  @keyframes wave{50%{transform:translateY(-10px)}}
+  @keyframes glow{from{text-shadow:0 0 8px #ffb300}to{text-shadow:0 0 18px #ffd66b,0 0 45px #ff7a00}}
+  .sleigh{position:fixed;top:22%;left:0;font-size:2.4rem;white-space:nowrap;animation:fly 13s linear infinite}
+  @keyframes fly{0%{transform:translate(110vw,0)}50%{transform:translate(45vw,-50px)}100%{transform:translate(-260px,10px)}}
+  .hill{position:fixed;bottom:-12vh;left:-10%;width:120%;height:28vh;border-radius:50% 50% 0 0;background:linear-gradient(#fff,#b9c8f0)}
+  .tree{position:fixed;bottom:12vh;width:min(30vw,220px);transform-origin:bottom;animation:sway 4s ease-in-out infinite alternate}
+  .tree.l{left:3%}.tree.r{right:3%;animation-delay:-2s}
+  @keyframes sway{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+  .tree circle{animation:blink 1s infinite alternate}
+  .tree circle:nth-of-type(2n){animation-delay:-.5s}
+  @keyframes blink{from{opacity:.25}to{opacity:1}}
+  .gift{position:fixed;left:50%;bottom:9vh;translate:-50% 0;width:170px;height:170px;background:none;border:0;cursor:pointer;animation:bounce 1.4s ease-in-out infinite;filter:drop-shadow(0 0 22px var(--gold))}
+  .box,.lid{position:absolute;left:15px;width:140px;background:linear-gradient(90deg,var(--red) 40%,var(--gold) 40% 60%,var(--red) 60%)}
+  .box{bottom:0;height:105px;border-radius:0 0 10px 10px}
+  .lid{left:5px;width:160px;height:34px;bottom:102px;border-radius:8px;box-shadow:0 4px 6px #0005;transition:.6s}
+  .bow{position:absolute;left:50%;top:-30px;translate:-50% 0;font-size:2.6rem}
+  .open .lid{transform:translate(50px,-90px) rotate(35deg)}
+  @keyframes bounce{0%,100%{transform:translateY(0) rotate(0)}35%{transform:translateY(-18px) rotate(-5deg)}65%{transform:translateY(-4px) rotate(5deg)}}
+  .gift:focus-visible{outline:3px dashed var(--snow)}
+  .hint{position:fixed;bottom:2vh;width:100%;text-align:center;color:var(--plum);font-size:1.4rem;animation:wave 1.4s infinite}
+  dialog{margin:auto;width:min(92vw,520px);padding:24px;border:4px solid var(--gold);border-radius:20px;background:linear-gradient(160deg,#8f102a,#3b0b45);color:var(--snow);text-align:center;box-shadow:0 0 60px #ffd66b88}
+  dialog[open]{animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
+  dialog::backdrop{background:#02061a99}
+  @keyframes pop{from{transform:scale(0) rotate(-20deg)}}
+  dialog h2{font-size:2rem;color:var(--gold);animation:glow 1.5s infinite alternate}
+  #msg{max-height:45vh;overflow-y:auto;overflow-wrap:anywhere;margin:16px 0;font:1.05rem/1.6 system-ui,sans-serif}
+  dialog button{font:700 1.3rem 'Mountains of Christmas',serif;padding:8px 26px;border:0;border-radius:30px;background:var(--gold);color:#3b0b45;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="aurora"></div>
+<canvas id="sky"></canvas>
+<h1 id="title"></h1>
+<div class="sleigh" aria-hidden="true">🦌🦌🦌🛷🎅✨</div>
+<div class="hill"></div>
+
+<svg class="tree l" viewBox="0 0 200 260" aria-hidden="true">
+  <rect x="85" y="220" width="30" height="40" fill="#6b3f1d"/>
+  <path fill="#0f7a53" d="M100 20 150 90H125L170 155H140L190 225H10L60 155H30L75 90H50Z"/>
+  <text x="100" y="32" text-anchor="middle" font-size="44" fill="#ffd66b">★</text>
+  <g><circle cx="90" cy="70" r="6" fill="#ff4d6d"/><circle cx="118" cy="105" r="6" fill="#ffd66b"/><circle cx="72" cy="128" r="6" fill="#5cd6ff"/><circle cx="135" cy="148" r="6" fill="#ff4d6d"/><circle cx="95" cy="170" r="6" fill="#ffd66b"/><circle cx="55" cy="200" r="6" fill="#ff4d6d"/><circle cx="125" cy="205" r="6" fill="#5cd6ff"/><circle cx="160" cy="212" r="6" fill="#ffd66b"/></g>
+</svg>
+
+<button class="gift" id="gift" aria-label="Open your gift"><div class="box"></div><div class="lid"><span class="bow">🎀</span></div></button>
+<div class="hint">Tap the gift!</div>
+
+<dialog id="card">
+  <h2>HAPPY NEW YEAR SWEIPOOOOO</h2>
+  <div id="msg"></div>
+  <button id="close">Close gift</button>
+</dialog>
+
+<script>
+const $ = id => document.getElementById(id);
+
+// right tree is a copy of the left one
+const tree = document.querySelector('.tree').cloneNode(true);
+tree.classList.replace('l', 'r');
+document.body.insertBefore(tree, $('gift'));
+
+// waving title
+let n = 0;
+$('title').setAttribute('aria-label', document.title);
+$('title').innerHTML = document.title.split(' ').map(w =>
+  `<span class="word">${[...w].map(c => `<span style="animation-delay:${n++ * .08}s">${c}</span>`).join('')}</span>`
+).join(' ');
+
+// your message: change the numbers to make it longer or shorter
+$('msg').textContent = 'Hiii swiepoooooo, una sa lahat at hindi sa huli sana hindi mo isend kahit kaninong tong link na to, this message is private and gusto ko po na ikaw lang makabasa, i really did my best to put some effort dito, ginawan ko yung iba but iba sa kanila, because i wanted you to know na ikaw una kong naging kaibigan sa lahat at una kong naging kaclose and most trusted person, i was really happy that i met someone like you na sana hindi mabago, hindi ko nga inexpect na magiging kaibigan kita until new year, but i really want to spend a day with you always, kahit ngayon na hindi na tayo madalas nag uusap. but i always treasure you as my friend, i was really really grateful and sana mag reach sayo tong message ko, keep this link so you can open it anytime when your bored. papercrafts sana gagwin ko for you because that my love language but youre too far po. so i guess okay na po sakin yung ganito, just keep this link ha?? save it, actually anyone can open it but i just want you lang po na ikaw nakakabasa, btw alam mo ba it was really fun playing with you? thankyouuuuuu for playing with me and being a friend of mine po, sana more years will come, so its me choco or ace lhine benitez will always be your friend:>> ';
+
+// snow, stars and fireworks
+const cv = $('sky'), c = cv.getContext('2d');
+let W, H;
+function resize(){ W = cv.width = innerWidth; H = cv.height = innerHeight; }
+addEventListener('resize', resize); resize();
+
+const rand = (a, b) => a + Math.random() * (b - a);
+const stars = Array.from({length: 120}, () => ({x: Math.random(), y: Math.random() * .7, p: rand(0, 6)}));
+const snow = Array.from({length: 200}, () => ({x: rand(0, W), y: rand(0, H), r: rand(1, 4), p: rand(0, 6)}));
+let sparks = [];
+
+function firework(x = rand(W * .1, W * .9), y = rand(H * .1, H * .45)){
+  const hue = rand(0, 360);
+  for (let i = 0; i < 70; i++){
+    const a = rand(0, Math.PI * 2), s = rand(1, 5);
+    sparks.push({x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 1, hue});
+  }
+}
+setInterval(() => { if (!document.hidden) firework(); }, 1200);
+
+function draw(t){
+  c.clearRect(0, 0, W, H);
+  c.fillStyle = '#fff';
+  for (const s of stars){
+    c.globalAlpha = .5 + .5 * Math.sin(t / 400 + s.p);
+    c.fillRect(s.x * W + Math.sin(t / 3000 + s.p) * 6, s.y * H, 2, 2);
+  }
+  c.globalAlpha = .9;
+  for (const f of snow){
+    f.y += f.r * .5;
+    f.x += Math.sin(t / 900 + f.p) * .7;
+    if (f.y > H){ f.y = -5; f.x = rand(0, W); }
+    c.beginPath(); c.arc(f.x, f.y, f.r, 0, 7); c.fill();
+  }
+  sparks = sparks.filter(p => p.life > 0);
+  for (const p of sparks){
+    p.x += p.vx; p.y += p.vy; p.vy += .04; p.life -= .014;
+    c.globalAlpha = Math.max(p.life, 0);
+    c.fillStyle = `hsl(${p.hue} 100% 70%)`;
+    c.beginPath(); c.arc(p.x, p.y, 2.5, 0, 7); c.fill();
+  }
+  c.globalAlpha = 1;
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+
+// gift
+$('gift').onclick = () => {
+  $('gift').classList.add('open');
+  for (let i = 0; i < 6; i++) setTimeout(firework, i * 200);
+  setTimeout(() => $('card').showModal(), 700);
+};
+$('close').onclick = () => $('card').close();
+$('card').onclose = () => $('gift').classList.remove('open');
+</script>
+</body>
+</html>
